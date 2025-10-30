@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3127BDE1-C6E8-43FE-A086-306BF1BCB2A3}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>POSSYSTEM</RootNamespace>
+    <AssemblyName>POSSYSTEM</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\CategoriesBLL.cs" />
+    <Compile Include="DAL\Auth.cs" />
+    <Compile Include="DAL\CategoriesDAL.cs" />
+    <Compile Include="DAL\Connection.cs" />
+    <Compile Include="DAL\ContactPersonDAL.cs" />
+    <Compile Include="DAL\CustomerDAL.cs" />
+    <Compile Include="DAL\EmpDAL.cs" />
+    <Compile Include="DAL\HomeDAl.cs" />
+    <Compile Include="DAL\PaymentDAL.cs" />
+    <Compile Include="DAL\ProductDAL.cs" />
+    <Compile Include="DAL\PurchaseDAL.cs" />
+    <Compile Include="DAL\PurchaseDetailDAL.cs" />
+    <Compile Include="DAL\SaleDAL.cs" />
+    <Compile Include="DAL\SaleDetailDAL.cs" />
+    <Compile Include="DAL\StockDAL.cs" />
+    <Compile Include="DAL\SupplierDAL.cs" />
+    <Compile Include="Models\Categories.cs" />
+    <Compile Include="Models\Customers.cs" />
+    <Compile Include="Models\Department.cs" />
+    <Compile Include="Models\Employees.cs" />
+    <Compile Include="Models\Invoice.cs" />
+    <Compile Include="Models\Payments.cs" />
+    <Compile Include="Models\PersonContact.cs" />
+    <Compile Include="Models\Products.cs" />
+    <Compile Include="Models\PurchaseDetail.cs" />
+    <Compile Include="Models\Purchases.cs" />
+    <Compile Include="Models\Sale.cs" />
+    <Compile Include="Models\SaleDetail.cs" />
+    <Compile Include="Models\Stock.cs" />
+    <Compile Include="Models\Suppliers.cs" />
+    <Compile Include="Models\Users.cs" />
+    <Compile Include="Report\DataSet\DataSetcustomers.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetcustomers.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DataSetStock.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetStock.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\Payment.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Payment.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\ReportEmployees.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ReportEmployees.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\SaleRangDay.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SaleRangDay.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\frmSaleReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Report\frmSaleReport.Designer.cs">
+      <DependentUpon>frmSaleReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\SaleReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SaleReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SaleReportRangday.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Report\SaleReportRangday.Designer.cs">
+      <DependentUpon>SaleReportRangday.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="UI\frmChartandHome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmChartandHome.Designer.cs">
+      <DependentUpon>frmChartandHome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmGetPaymentAll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmGetPaymentAll.Designer.cs">
+      <DependentUpon>frmGetPaymentAll.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmPayments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPayments.Designer.cs">
+      <DependentUpon>frmPayments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmReport.Designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmStock.Designer.cs">
+      <DependentUpon>frmStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Purchase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Purchase.Designer.cs">
+      <DependentUpon>Purchase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\EmpCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\EmpCustomer.Designer.cs">
+      <DependentUpon>EmpCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmDashboard.Designer.cs">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmProducts.Designer.cs">
+      <DependentUpon>frmProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmSaleProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmSaleProducts.Designer.cs">
+      <DependentUpon>frmSaleProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmSuppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmSuppliers.Designer.cs">
+      <DependentUpon>frmSuppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\frmusers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmusers.Designer.cs">
+      <DependentUpon>frmusers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControll\PurchaseCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControll\PurchaseCard.Designer.cs">
+      <DependentUpon>PurchaseCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControll\uscproducts.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControll\uscproducts.Designer.cs">
+      <DependentUpon>uscproducts.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Report\frmSaleReport.resx">
+      <DependentUpon>frmSaleReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\RDLC\Getinvoice.rdlc" />
+    <EmbeddedResource Include="Report\RDLC\Reportcustomer.rdlc" />
+    <EmbeddedResource Include="Report\RDLC\ReportEmployee.rdlc" />
+    <EmbeddedResource Include="Report\RDLC\ReportPayment.rdlc" />
+    <EmbeddedResource Include="Report\RDLC\ReportStock.rdlc" />
+    <EmbeddedResource Include="Report\RDLC\SaleReportRangDay.rdlc" />
+    <EmbeddedResource Include="Report\SaleReportRangday.resx">
+      <DependentUpon>SaleReportRangday.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmChartandHome.resx">
+      <DependentUpon>frmChartandHome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmGetPaymentAll.resx">
+      <DependentUpon>frmGetPaymentAll.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmPayments.resx">
+      <DependentUpon>frmPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmReport.resx">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmStock.resx">
+      <DependentUpon>frmStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Purchase.resx">
+      <DependentUpon>Purchase.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\EmpCustomer.resx">
+      <DependentUpon>EmpCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmDashboard.resx">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmProducts.resx">
+      <DependentUpon>frmProducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmSaleProducts.resx">
+      <DependentUpon>frmSaleProducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmSuppliers.resx">
+      <DependentUpon>frmSuppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="UI\frmusers.resx">
+      <DependentUpon>frmusers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControll\PurchaseCard.resx">
+      <DependentUpon>PurchaseCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControll\uscproducts.resx">
+      <DependentUpon>uscproducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Report\DataSet\DataSetcustomers.xsc">
+      <DependentUpon>DataSetcustomers.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DataSetcustomers.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetcustomers.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DataSetcustomers.xss">
+      <DependentUpon>DataSetcustomers.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DataSetStock.xsc">
+      <DependentUpon>DataSetStock.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DataSetStock.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetStock.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DataSetStock.xss">
+      <DependentUpon>DataSetStock.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Payment.xsc">
+      <DependentUpon>Payment.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Payment.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Payment.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\Payment.xss">
+      <DependentUpon>Payment.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ReportEmployees.xsc">
+      <DependentUpon>ReportEmployees.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ReportEmployees.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ReportEmployees.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\ReportEmployees.xss">
+      <DependentUpon>ReportEmployees.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\SaleRangDay.xsc">
+      <DependentUpon>SaleRangDay.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\SaleRangDay.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>SaleRangDay.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\SaleRangDay.xss">
+      <DependentUpon>SaleRangDay.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\SaleReport.xsc">
+      <DependentUpon>SaleReport.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\SaleReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>SaleReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\SaleReport.xss">
+      <DependentUpon>SaleReport.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\market.png" />
+    <None Include="Resources\house.png" />
+    <None Include="Resources\icons8-home-96.png" />
+    <None Include="Resources\icons8-home-48.png" />
+    <None Include="Resources\icons8-shopping-cart-48.png" />
+    <None Include="Resources\icons8-people-40.png" />
+    <None Include="Resources\icons8-logout-rounded-50[1].png" />
+    <None Include="Resources\provident-fund-inquiry-svgrepo-com.png" />
+    <None Include="Resources\report-svgrepo-com.png" />
+    <None Include="Resources\agile.png" />
+    <None Include="Resources\agile %281%29.png" />
+    <None Include="Resources\partnership.png" />
+    <None Include="Resources\stock.png" />
+    <None Include="Resources\market-analysis.png" />
+    <None Include="Resources\monitor.png" />
+    <None Include="Resources\payment-method.png" />
+    <None Include="Resources\log-out.png" />
+    <None Include="Resources\house %281%29.png" />
+    <None Include="Resources\add-to-cart.png" />
+    <None Include="Resources\log-out1.png" />
+    <None Include="Resources\log-out2.png" />
+    <None Include="Resources\lock.png" />
+    <None Include="Resources\lock %281%29.png" />
+    <None Include="Resources\log-out3.png" />
+    <None Include="Resources\computer-worker.png" />
+    <None Include="Resources\computer-worker %281%29.png" />
+    <None Include="Resources\payment-gateway.png" />
+    <None Include="Resources\payment-method1.png" />
+    <None Include="Resources\boy.png" />
+    <None Include="Resources\profile.png" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
